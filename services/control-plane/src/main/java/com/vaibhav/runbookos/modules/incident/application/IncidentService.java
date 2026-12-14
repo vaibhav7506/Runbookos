@@ -284,7 +284,7 @@ public class IncidentService {
       int signalCount,
       Instant firstDetectedAt,
       Instant lastSignalAt) {
-    static IncidentView from(Incident i) {
+    public static IncidentView from(Incident i) {
       return new IncidentView(
           i.getId(),
           i.getTitle(),
@@ -304,14 +304,14 @@ public class IncidentService {
 
   public record EvidenceView(
       UUID id, String kind, String title, Map<String, Object> content, Instant collectedAt) {
-    static EvidenceView from(IncidentEvidence e) {
+    public static EvidenceView from(IncidentEvidence e) {
       return new EvidenceView(
           e.getId(), e.getKind(), e.getTitle(), e.getContent(), e.getCollectedAt());
     }
   }
 
   public record CommentView(UUID id, UUID authorUserId, String body, Instant createdAt) {
-    static CommentView from(IncidentComment c) {
+    public static CommentView from(IncidentComment c) {
       return new CommentView(c.getId(), c.getAuthorUserId(), c.getBody(), c.getCreatedAt());
     }
   }

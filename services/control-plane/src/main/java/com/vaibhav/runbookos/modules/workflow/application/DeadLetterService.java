@@ -70,7 +70,7 @@ public class DeadLetterService {
       String lastError,
       OutboxStatus status,
       Instant createdAt) {
-    static DeadLetterView from(OutboxEvent event) {
+    public static DeadLetterView from(OutboxEvent event) {
       return new DeadLetterView(
           event.getId(),
           event.getAggregateType(),

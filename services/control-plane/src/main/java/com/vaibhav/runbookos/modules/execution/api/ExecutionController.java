@@ -72,8 +72,7 @@ public class ExecutionController {
 
   private static UUID requireOrg(AuthenticatedUser user) {
     if (!user.hasOrganization())
-      throw new AccessDeniedDomainException(
-          "Select an organization first");
+      throw new AccessDeniedDomainException("Select an organization first");
     return user.organizationId();
   }
 

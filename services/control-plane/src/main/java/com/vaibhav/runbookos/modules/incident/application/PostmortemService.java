@@ -67,7 +67,7 @@ public class PostmortemService {
       String resolution,
       List<String> followUpActions,
       Instant generatedAt) {
-    static PostmortemView from(IncidentPostmortem value) {
+    public static PostmortemView from(IncidentPostmortem value) {
       return new PostmortemView(
           value.getId(),
           value.getIncidentId(),

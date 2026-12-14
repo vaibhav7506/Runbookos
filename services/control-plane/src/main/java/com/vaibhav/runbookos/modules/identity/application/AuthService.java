@@ -211,7 +211,7 @@ public class AuthService {
       String accessToken, String refreshToken, long expiresIn, UserView user) {}
 
   public record UserView(UUID id, String email, String displayName) {
-    static UserView from(User user) {
+    public static UserView from(User user) {
       return new UserView(user.getId(), user.getEmail(), user.getDisplayName());
     }
   }

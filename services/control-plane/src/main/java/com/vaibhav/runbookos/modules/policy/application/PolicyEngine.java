@@ -279,7 +279,7 @@ public class PolicyEngine {
       List<Role> approverRoles,
       boolean typedConfirmationRequired,
       int expirationMinutes) {
-    static RuleView from(PolicyRule rule) {
+    public static RuleView from(PolicyRule rule) {
       return new RuleView(
           rule.getRiskClassification(),
           rule.getDecision(),
@@ -296,7 +296,7 @@ public class PolicyEngine {
       IntegrationEnvironment environment,
       boolean enabled,
       List<RuleView> rules) {
-    static PolicyView from(Policy policy, List<PolicyRule> rules) {
+    public static PolicyView from(Policy policy, List<PolicyRule> rules) {
       return new PolicyView(
           policy.getId(),
           policy.getName(),

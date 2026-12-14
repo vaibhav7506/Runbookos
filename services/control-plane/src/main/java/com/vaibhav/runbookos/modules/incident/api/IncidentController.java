@@ -23,8 +23,7 @@ public class IncidentController {
   private final IncidentService service;
   private final RunbookService runbooks;
 
-  public IncidentController(
-      IncidentService service, RunbookService runbooks) {
+  public IncidentController(IncidentService service, RunbookService runbooks) {
     this.service = service;
     this.runbooks = runbooks;
   }
@@ -104,8 +103,7 @@ public class IncidentController {
 
   private static UUID requireOrg(AuthenticatedUser user) {
     if (!user.hasOrganization())
-      throw new AccessDeniedDomainException(
-          "Select an organization first");
+      throw new AccessDeniedDomainException("Select an organization first");
     return user.organizationId();
   }
 

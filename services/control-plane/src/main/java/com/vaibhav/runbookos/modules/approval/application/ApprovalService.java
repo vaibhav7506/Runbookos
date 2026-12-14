@@ -241,7 +241,7 @@ public class ApprovalService {
 
   public record DecisionView(
       UUID approverUserId, ApprovalChoice decision, String reason, Instant decidedAt) {
-    static DecisionView from(ApprovalDecisionRecord value) {
+    public static DecisionView from(ApprovalDecisionRecord value) {
       return new DecisionView(
           value.getApproverUserId(), value.getDecision(), value.getReason(), value.getDecidedAt());
     }
@@ -267,7 +267,7 @@ public class ApprovalService {
       Instant resolvedAt,
       String cancellationReason,
       List<DecisionView> decisions) {
-    static ApprovalView from(ApprovalRequest value, List<ApprovalDecisionRecord> decisions) {
+    public static ApprovalView from(ApprovalRequest value, List<ApprovalDecisionRecord> decisions) {
       return new ApprovalView(
           value.getId(),
           value.getIncidentId(),

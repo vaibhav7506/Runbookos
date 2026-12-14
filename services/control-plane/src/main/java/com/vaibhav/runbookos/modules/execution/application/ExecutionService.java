@@ -241,7 +241,7 @@ public class ExecutionService {
       List<String> allowedActionIds,
       Instant timeoutAt,
       Instant createdAt) {
-    static ExecutionView from(Execution e) {
+    public static ExecutionView from(Execution e) {
       return new ExecutionView(
           e.getId(),
           e.getIncidentId(),
@@ -266,7 +266,7 @@ public class ExecutionService {
       String errorCode,
       String errorMessage,
       Map<String, Object> output) {
-    static StepView from(StepExecution s) {
+    public static StepView from(StepExecution s) {
       return new StepView(
           s.getId(),
           s.getActionId(),
@@ -290,7 +290,7 @@ public class ExecutionService {
       String message,
       Map<String, Object> details,
       Instant occurredAt) {
-    static EventView from(ExecutionEvent e) {
+    public static EventView from(ExecutionEvent e) {
       return new EventView(
           e.getId(),
           e.getStepExecutionId(),

@@ -38,7 +38,8 @@ public class PlatformMetricsAspect {
   }
 
   @AfterReturning(
-      pointcut = "execution(* com.vaibhav.runbookos.modules.incident.application.IncidentService.ingest(..))",
+      pointcut =
+          "execution(* com.vaibhav.runbookos.modules.incident.application.IncidentService.ingest(..))",
       returning = "incident")
   public void incidentIngested(Incident incident) {
     if (incident.getSignalCount() > 1) incidentsDeduplicated.increment();
@@ -47,7 +48,8 @@ public class PlatformMetricsAspect {
   }
 
   @AfterReturning(
-      pointcut = "execution(* com.vaibhav.runbookos.modules.analysis.application.AiAnalysisService.analyze(..))",
+      pointcut =
+          "execution(* com.vaibhav.runbookos.modules.analysis.application.AiAnalysisService.analyze(..))",
       returning = "analysis")
   public void analysisCompleted(AiAnalysisService.AnalysisView analysis) {
     aiInputTokens.increment(analysis.inputTokens());

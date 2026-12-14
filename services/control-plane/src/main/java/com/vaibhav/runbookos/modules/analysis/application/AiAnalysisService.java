@@ -344,7 +344,7 @@ public class AiAnalysisService {
       int inputTokenBudget,
       int outputTokenBudget,
       BigDecimal costBudgetUsd) {
-    static ProviderConfigView from(AiProviderConfig value) {
+    public static ProviderConfigView from(AiProviderConfig value) {
       return new ProviderConfigView(
           value.getId(),
           value.getProvider(),
@@ -375,7 +375,7 @@ public class AiAnalysisService {
       BigDecimal estimatedCostUsd,
       String fallbackReason,
       java.time.Instant createdAt) {
-    static AnalysisView from(IncidentAnalysis value) {
+    public static AnalysisView from(IncidentAnalysis value) {
       return new AnalysisView(
           value.getId(),
           value.getIncidentId(),

@@ -411,7 +411,7 @@ public class RunbookService {
       Integer latestVersion,
       RunbookVersionStatus latestStatus,
       java.time.Instant updatedAt) {
-    static RunbookSummary from(Runbook runbook, RunbookVersion latest) {
+    public static RunbookSummary from(Runbook runbook, RunbookVersion latest) {
       return new RunbookSummary(
           runbook.getId(),
           runbook.getName(),
@@ -429,7 +429,7 @@ public class RunbookService {
       String changeSummary,
       java.time.Instant createdAt,
       java.time.Instant publishedAt) {
-    static VersionView from(RunbookVersion value) {
+    public static VersionView from(RunbookVersion value) {
       return new VersionView(
           value.getId(),
           value.getVersionNumber(),
@@ -454,7 +454,7 @@ public class RunbookService {
       String rollbackInformation,
       List<String> allowedEnvironments,
       Map<String, Object> configuration) {
-    static RunbookStepView from(RunbookStep value) {
+    public static RunbookStepView from(RunbookStep value) {
       return new RunbookStepView(
           value.getId(),
           value.getStepKey(),
@@ -477,7 +477,7 @@ public class RunbookService {
       VersionView selectedVersion,
       List<RunbookStepView> steps,
       List<VersionView> versions) {
-    static RunbookDetail from(
+    public static RunbookDetail from(
         Runbook runbook,
         RunbookVersion selected,
         List<RunbookStep> steps,
