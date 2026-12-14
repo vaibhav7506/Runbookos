@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "status",
+    "severity",
+    "priority",
+    "affectedService",
+    "signalCount",
+    "firstDetectedAt",
+    "lastSignalAt"
+  ],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "title": { "type": "string", "minLength": 1 },
+    "summary": { "type": ["string", "null"] },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DETECTED",
+        "TRIAGED",
+        "INVESTIGATING",
+        "AWAITING_APPROVAL",
+        "MITIGATING",
+        "MONITORING",
+        "RESOLVED",
+        "CLOSED",
+        "CANCELLED"
+      ]
+    },
+    "severity": { "type": "string", "enum": ["SEV1", "SEV2", "SEV3", "SEV4"] },
+    "priority": { "type": "integer", "minimum": 1, "maximum": 4 },
+    "affectedService": { "type": "string", "minLength": 1 },
+    "assigneeUserId": { "type": ["string", "null"] },
+    "signalCount": { "type": "integer", "minimum": 1 },
+    "firstDetectedAt": { "type": "string", "minLength": 1 },
+    "lastSignalAt": { "type": "string", "minLength": 1 }
+  }
+}

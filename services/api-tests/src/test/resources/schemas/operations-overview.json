@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "systemStatus",
+    "uptime",
+    "activeIncidents",
+    "pendingApprovals",
+    "activeExecutions",
+    "unhealthyIntegrations",
+    "deadLetters",
+    "aiTokens",
+    "estimatedAiCostUsd",
+    "recentExecutions"
+  ],
+  "properties": {
+    "systemStatus": { "type": "string", "enum": ["OPERATIONAL", "ATTENTION_REQUIRED"] },
+    "uptime": { "type": "string", "minLength": 1 },
+    "activeIncidents": { "type": "integer", "minimum": 0 },
+    "pendingApprovals": { "type": "integer", "minimum": 0 },
+    "activeExecutions": { "type": "integer", "minimum": 0 },
+    "unhealthyIntegrations": { "type": "integer", "minimum": 0 },
+    "deadLetters": { "type": "integer", "minimum": 0 },
+    "aiTokens": { "type": "integer", "minimum": 0 },
+    "estimatedAiCostUsd": { "type": "number", "minimum": 0 },
+    "recentExecutions": { "type": "array" }
+  }
+}

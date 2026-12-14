@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "id",
+    "stepKey",
+    "actionName",
+    "environment",
+    "riskClassification",
+    "policyDecision",
+    "policyReason",
+    "status",
+    "requiredApprovals",
+    "requestedBy",
+    "requestedAt",
+    "expiresAt",
+    "decisions"
+  ],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "incidentId": { "type": ["string", "null"] },
+    "executionId": { "type": ["string", "null"] },
+    "runbookVersionId": { "type": ["string", "null"] },
+    "stepKey": { "type": "string" },
+    "actionName": { "type": "string" },
+    "environment": { "type": "string", "enum": ["DEVELOPMENT", "STAGING", "PRODUCTION"] },
+    "riskClassification": {
+      "type": "string",
+      "enum": ["READ_ONLY", "REVERSIBLE", "HIGH_RISK", "PROHIBITED"]
+    },
+    "policyDecision": {
+      "type": "string",
+      "enum": ["ALLOW", "REQUIRE_APPROVAL", "REQUIRE_ELEVATED_APPROVAL", "DENY"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["PENDING", "APPROVED", "DENIED", "EXPIRED", "CANCELLED"]
+    },
+    "requiredApprovals": { "type": "integer", "minimum": 0 },
+    "confirmationPhrase": { "type": ["string", "null"] },
+    "decisions": { "type": "array" }
+  }
+}

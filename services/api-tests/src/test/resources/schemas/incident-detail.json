@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["incident", "evidence", "comments"],
+  "properties": {
+    "incident": { "type": "object" },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "title", "content", "collectedAt"],
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "kind": { "type": "string" },
+          "title": { "type": "string" },
+          "content": { "type": "object" },
+          "collectedAt": { "type": "string" }
+        }
+      }
+    },
+    "comments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "authorUserId", "body", "createdAt"],
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "authorUserId": { "type": "string", "format": "uuid" },
+          "body": { "type": "string" },
+          "createdAt": { "type": "string" }
+        }
+      }
+    }
+  }
+}

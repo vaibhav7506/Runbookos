@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "name",
+    "environment",
+    "status",
+    "config",
+    "permissionExplanation",
+    "credentials",
+    "updatedAt"
+  ],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "kind": {
+      "type": "string",
+      "enum": ["GITHUB", "SENTRY", "SLACK", "EMAIL", "JIRA", "CUSTOM_WEBHOOK", "HTTP_HEALTHCHECK"]
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "environment": { "type": "string", "enum": ["DEVELOPMENT", "STAGING", "PRODUCTION"] },
+    "status": {
+      "type": "string",
+      "enum": ["PENDING", "CONNECTED", "DEGRADED", "DISCONNECTED", "ERROR"]
+    },
+    "config": { "type": "object" },
+    "permissionExplanation": { "type": "string" },
+    "credentials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "credentialKey", "fingerprint", "keyId", "revoked", "createdAt", "updatedAt"],
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "credentialKey": { "type": "string" },
+          "fingerprint": { "type": "string", "minLength": 12, "maxLength": 12 },
+          "keyId": { "type": "string" },
+          "revoked": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

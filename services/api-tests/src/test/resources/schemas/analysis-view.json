@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "id",
+    "incidentId",
+    "provider",
+    "model",
+    "promptVersion",
+    "output",
+    "quality",
+    "latencyMs",
+    "inputTokens",
+    "outputTokens",
+    "estimatedCostUsd",
+    "createdAt"
+  ],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "incidentId": { "type": "string", "format": "uuid" },
+    "provider": {
+      "type": "string",
+      "enum": ["DEMO", "OPENAI", "ANTHROPIC", "GEMINI", "GROQ", "OPENAI_COMPATIBLE"]
+    },
+    "model": { "type": "string", "minLength": 1 },
+    "promptVersion": { "type": "integer", "minimum": 1 },
+    "output": { "type": "object" },
+    "quality": { "type": "object" },
+    "latencyMs": { "type": "integer", "minimum": 0 },
+    "inputTokens": { "type": "integer", "minimum": 0 },
+    "outputTokens": { "type": "integer", "minimum": 0 },
+    "estimatedCostUsd": { "type": "number", "minimum": 0 },
+    "fallbackReason": { "type": ["string", "null"] },
+    "createdAt": { "type": "string", "minLength": 1 }
+  }
+}

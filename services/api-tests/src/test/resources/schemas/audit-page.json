@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["items", "page", "totalPages", "totalItems"],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "action", "resourceType", "outcome", "actor", "integrityHash", "metadata", "occurredAt"],
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "action": { "type": "string", "minLength": 1 },
+          "resourceType": { "type": "string", "minLength": 1 },
+          "resourceId": { "type": ["string", "null"] },
+          "outcome": { "type": "string", "enum": ["SUCCESS", "FAILURE", "DENIED"] },
+          "actor": { "type": "string" },
+          "correlationId": { "type": ["string", "null"] },
+          "integrityHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "metadata": { "type": "object" },
+          "occurredAt": { "type": "string" }
+        }
+      }
+    },
+    "page": { "type": "integer", "minimum": 0 },
+    "totalPages": { "type": "integer", "minimum": 0 },
+    "totalItems": { "type": "integer", "minimum": 0 }
+  }
+}

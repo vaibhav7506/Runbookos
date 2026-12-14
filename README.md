@@ -86,6 +86,7 @@ More detail: [system design](docs/architecture/system-design.md), [data model](d
 ```text
 apps/web/                    Next.js application
 services/control-plane/      Spring Boot control plane
+services/api-tests/          Dedicated REST Assured API & contract test module
 automation/n8n/              Versioned n8n workflows and email templates
 packages/api-client/         Generated TypeScript OpenAPI contract
 infra/docker/                Database and reverse-proxy assets
@@ -294,6 +295,20 @@ Set-Location services/control-plane
 
 The suite covers policy, authorization, state machines, approval rules, tenant isolation, JWTs, HMAC, SSRF, resilience, outbox/dead letters, external HTTP boundaries, registration, optimistic-lock guards, health, and clean PostgreSQL migrations.
 
+### REST Assured API Suite
+
+```powershell
+Set-Location services/api-tests
+.\gradlew.bat spotlessCheck test --no-daemon
+```
+
+With the local stack running (`docker compose up -d`), run the live API suite (CRUD flows, RBAC/tenant isolation, HMAC webhook/callback signing, negative payloads, JSON Schema validation, and response-time SLAs):
+
+```powershell
+Set-Location services/api-tests
+.\gradlew.bat liveApiTest --no-daemon -Dapi.baseUrl=http://localhost:8080 -Dapi.hmacSecret=local-development-hmac-secret-change-before-production
+```
+
 ### Frontend
 
 ```powershell
@@ -389,10 +404,11 @@ GitHub Actions performs:
 1. Gitleaks secret scanning
 2. Trivy dependency and filesystem scanning
 3. Backend format, compile, unit, integration, and Testcontainers tests
-4. Frontend formatting, lint, strict type checking, component tests, and production build
-5. n8n workflow validation and deterministic AI evaluation
-6. Production Docker image builds
-7. Playwright end-to-end smoke and accessibility testing
+4. REST Assured module Spotless check, compilation, and offline schema/contract verification
+5. Frontend formatting, lint, strict type checking, component tests, and production build
+6. n8n workflow validation and deterministic AI evaluation
+7. Production Docker image builds
+8. Live REST Assured API suite + Playwright end-to-end smoke and accessibility testing against Docker Compose
 
 ## Known limitations
 

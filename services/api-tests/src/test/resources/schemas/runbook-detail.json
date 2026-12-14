@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["runbook", "selectedVersion", "steps", "versions"],
+  "properties": {
+    "runbook": {
+      "type": "object",
+      "required": ["id", "name", "updatedAt"],
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": ["string", "null"] },
+        "latestVersion": { "type": ["integer", "null"] },
+        "latestStatus": { "type": ["string", "null"] },
+        "updatedAt": { "type": "string" }
+      }
+    },
+    "selectedVersion": {
+      "type": "object",
+      "required": ["id", "versionNumber", "status", "createdAt"],
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "versionNumber": { "type": "integer", "minimum": 1 },
+        "status": { "type": "string", "enum": ["DRAFT", "PUBLISHED", "SUPERSEDED"] }
+      }
+    },
+    "steps": { "type": "array" },
+    "versions": { "type": "array", "minItems": 1 }
+  }
+}

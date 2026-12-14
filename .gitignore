@@ -25,6 +25,7 @@ hs_err_pid*
 .gradle/
 build/
 !services/control-plane/gradle/wrapper/gradle-wrapper.jar
+!services/api-tests/gradle/wrapper/gradle-wrapper.jar
 
 # Maven (if ever used)
 target/

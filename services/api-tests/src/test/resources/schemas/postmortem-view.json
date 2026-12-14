@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "id",
+    "incidentId",
+    "title",
+    "summary",
+    "impact",
+    "rootCause",
+    "resolution",
+    "followUpActions",
+    "generatedAt"
+  ],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "incidentId": { "type": "string", "format": "uuid" },
+    "title": { "type": "string", "minLength": 1 },
+    "summary": { "type": "string", "minLength": 1 },
+    "impact": { "type": "string", "minLength": 1 },
+    "rootCause": { "type": "string", "minLength": 1 },
+    "resolution": { "type": "string", "minLength": 1 },
+    "followUpActions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "generatedAt": { "type": "string", "minLength": 1 }
+  }
+}

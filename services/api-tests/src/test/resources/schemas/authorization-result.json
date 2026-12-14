@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["policy", "executable"],
+  "properties": {
+    "policy": {
+      "type": "object",
+      "required": [
+        "decision",
+        "reason",
+        "requiredApprovals",
+        "approverRoles",
+        "typedConfirmationRequired",
+        "expirationMinutes"
+      ],
+      "properties": {
+        "policyId": { "type": ["string", "null"] },
+        "decision": {
+          "type": "string",
+          "enum": ["ALLOW", "REQUIRE_APPROVAL", "REQUIRE_ELEVATED_APPROVAL", "DENY"]
+        },
+        "reason": { "type": "string" },
+        "requiredApprovals": { "type": "integer", "minimum": 0 },
+        "approverRoles": { "type": "array" },
+        "typedConfirmationRequired": { "type": "boolean" },
+        "expirationMinutes": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "approval": { "type": ["object", "null"] },
+    "executable": { "type": "boolean" }
+  }
+}

@@ -125,13 +125,30 @@ jobs:
       - name: Evaluate deterministic analysis dataset
         run: node scripts/evaluate-analysis.mjs
 
+  api-tests-contract:
+    name: REST Assured API test module (format & contract checks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: temurin
+          cache: gradle
+      - name: Make gradlew executable
+        run: chmod +x services/api-tests/gradlew
+      - name: Check formatting, compile, and run offline REST Assured checks
+        working-directory: services/api-tests
+        run: ./gradlew spotlessCheck compileTestJava test --no-daemon
+
   # -----------------------------------------------------------------------
   # Docker: Verify images build successfully
   # -----------------------------------------------------------------------
   docker:
     name: Docker Build
     runs-on: ubuntu-latest
-    needs: [backend, frontend, workflows]
+    needs: [backend, frontend, workflows, api-tests-contract]
 
     steps:
       - uses: actions/checkout@v4
@@ -157,11 +174,17 @@ jobs:
           cache-to: type=gha,mode=max
 
   e2e:
-    name: End-to-end demo smoke test
+    name: End-to-end API and browser smoke tests
     runs-on: ubuntu-latest
-    needs: [backend, frontend, workflows]
+    needs: [backend, frontend, workflows, api-tests-contract]
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: temurin
+          cache: gradle
       - uses: actions/setup-node@v4
         with:
           node-version: "22.13.0"
@@ -195,6 +218,21 @@ jobs:
           docker compose ps
           docker compose logs --tail=200
           exit 1
+      - name: Run REST Assured live API suite
+        working-directory: services/api-tests
+        run: |
+          chmod +x gradlew
+          ./gradlew liveApiTest --no-daemon -Dapi.baseUrl=http://127.0.0.1:8080
+        env:
+          API_BASE_URL: http://127.0.0.1:8080
+          INTERNAL_HMAC_SECRET: ${{ env.INTERNAL_HMAC_SECRET }}
+      - name: Upload REST Assured reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rest-assured-api-test-reports
+          path: services/api-tests/build/reports/tests/
+          retention-days: 14
       - name: Run Playwright flows
         working-directory: apps/web
         run: npm run test:e2e -- --project=chromium
